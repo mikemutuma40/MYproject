@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 60% 95%;
+    --foreground: 25 60% 20%;
+
+    --card: 42 50% 98%;
+    --card-foreground: 25 60% 20%;
+
+    --popover: 42 50% 98%;
+    --popover-foreground: 25 60% 20%;
+
+    --primary: 28 95% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 80% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 42 30% 90%;
+    --muted-foreground: 25 30% 45%;
+
+    --accent: 145 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 42 40% 85%;
+    --input: 42 40% 85%;
+    --ring: 28 95% 55%;
+
+    --radius: 1rem;
+
+    /* Custom colors */
+    --treasure-orange: 28 95% 55%;
+    --treasure-yellow: 45 100% 60%;
+    --treasure-blue: 210 80% 55%;
+    --treasure-green: 145 60% 45%;
+    --treasure-purple: 270 60% 60%;
+    --treasure-red: 0 75% 55%;
+    --treasure-cream: 42 60% 95%;
+    --treasure-brown: 25 60% 30%;
+
+    --sidebar-background: 42 50% 98%;
+    --sidebar-foreground: 25 60% 20%;
+    --sidebar-primary: 28 95% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 42 40% 92%;
+    --sidebar-accent-foreground: 25 60% 20%;
+    --sidebar-border: 42 40% 85%;
+    --sidebar-ring: 28 95% 55%;
+  }
+
+  .dark {
+    --background: 25 40% 10%;
+    --foreground: 42 60% 95%;
+
+    --card: 25 40% 15%;
+    --card-foreground: 42 60% 95%;
+
+    --popover: 25 40% 15%;
+    --popover-foreground: 42 60% 95%;
+
+    --primary: 28 95% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 80% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 25 30% 25%;
+    --muted-foreground: 42 40% 70%;
+
+    --accent: 145 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 30% 25%;
+    --input: 25 30% 25%;
+    --ring: 28 95% 55%;
+
+    --sidebar-background: 25 40% 12%;
+    --sidebar-foreground: 42 60% 95%;
+    --sidebar-primary: 28 95% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 30% 20%;
+    --sidebar-accent-foreground: 42 60% 95%;
+    --sidebar-border: 25 30% 25%;
+    --sidebar-ring: 28 95% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-nunito;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-fredoka;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-treasure-yellow bg-clip-text text-transparent;
+  }
+
+  .bg-gradient-hero {
+    background: linear-gradient(135deg, hsl(var(--treasure-orange)) 0%, hsl(var(--treasure-yellow)) 100%);
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
+  }
+
+  .shadow-playful {
+    box-shadow: 0 8px 0 hsl(var(--treasure-brown) / 0.3), 0 12px 24px hsl(var(--treasure-brown) / 0.2);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 12px 0 hsl(var(--treasure-brown) / 0.3), 0 20px 40px hsl(var(--treasure-brown) / 0.25);
+  }
+
+  .animate-bounce-slow {
+    animation: bounce 2s infinite;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 1s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--treasure-orange) / 0.8);
+}
